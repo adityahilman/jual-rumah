@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { PROPERTY, SITE_URL } from "./lib/property";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,8 +14,53 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Jual Rumah Murah Daerah Citayam",
-  description: "Jual rumah pribadi dengan harga murah di daerah Citayam. Harga dibawah harga pasaran, lokasi strategis, bisa masuk mobil, dekat dengan stasiun Citayam, lingkungan sudah ramai, dekat dengan rumah sakit, sekolah dan Cibinong City Mall. Hubungi pemilik langsung untuk informasi lebih lanjut dan jadwalkan survey ke rumah.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: PROPERTY.title,
+    template: `%s | ${PROPERTY.shortName}`,
+  },
+  description: PROPERTY.description,
+  applicationName: PROPERTY.shortName,
+  category: "real estate",
+  keywords: [
+    "rumah dijual citayam",
+    "rumah murah bojonggede",
+    "rumah dijual bogor",
+    "rumah shm citayam",
+    "rumah dekat stasiun citayam",
+    "andalusia cluster",
+    "rumah dijual 399 juta",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: PROPERTY.shortName,
+    title: PROPERTY.title,
+    description: PROPERTY.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: PROPERTY.title,
+    description: PROPERTY.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#16a34a",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
@@ -24,7 +70,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
@@ -40,7 +86,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Tag Manager */}
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col bg-gray-50 pb-20 sm:pb-0">
         {children}
         <noscript>
           <iframe
@@ -49,7 +95,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             width="0"
             style={{ display: "none", visibility: "hidden" }}
           />
-        </noscript>  
+        </noscript>
       </body>
     </html>
   );
